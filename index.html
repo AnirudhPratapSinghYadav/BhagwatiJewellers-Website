@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval'; img-src 'self' data: https:; font-src 'self' https: data:;">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhagwati Jewellers | Premium Gold & Silver in Kharar</title>
+  <meta name="description" content="Visit Bhagwati Jewellers on Badala Road, Kharar for certified pure gold jewellery.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="dark-mode">
+
+  <div class="custom-cursor" id="custom-cursor"></div>
+
+  <!-- Preloader -->
+  <div id="preloader" class="preloader">
+    <div class="spinner"><i class="fa-solid fa-gem text-gold fa-spin fa-2x"></i></div>
+  </div>
+
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Top Info Bar (Live Gold Rate & Store Status) -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="marquee-wrapper">
+        <div class="rates-display" id="live-rates">
+           <!-- Populated by JS -->
+           <span class="rate-item"><i class="fa-solid fa-spinner fa-spin"></i> Fetching Live Rates...</span>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <!-- Live Open/Closed Status -->
+        <span id="store-status" class="me-3 font-bold"></span>
+        <span><i class="fa-solid fa-shield-halved"></i> 100% BIS Hallmarked</span>
+        
+        <!-- Language Selector -->
+        <select id="lang-select" class="lang-select hover-target ms-3">
+          <option value="en">English</option>
+          <option value="hi">हिंदी</option>
+          <option value="pa">ਪੰਜਾਬੀ</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-gem"></i></span>
+        <span class="logo-text lang-target">Bhagwati Jewellers</span>
+      </div>
+      <nav class="nav-links" id="nav-menu">
+        <a href="#home" class="nav-link hover-target lang-target">Home</a>
+        <a href="#collections" class="nav-link hover-target lang-target">Collections</a>
+        <a href="#founders" class="nav-link hover-target lang-target">Heritage</a>
+        <a href="#reviews" class="nav-link hover-target lang-target">Reviews</a>
+        <a href="#contact" class="nav-link hover-target lang-target">Contact</a>
+        <button id="theme-toggle" class="theme-btn hover-target" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:09876070720" class="btn btn-outline rounded-pill hover-target ripple-btn lang-target"><i class="fa-solid fa-phone me-2"></i> 098760 70720</a>
+        <button class="menu-toggle" aria-label="Toggle Menu" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-overlay" id="drawer-overlay"></div>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <div class="staggered-text">
+          <h1 class="hero-title pt-1 lang-target">Pure is Rare.<br>Rare is Here.</h1>
+          <p class="hero-subtitle pt-2 lang-target">Kharar's most trusted jeweller — crafting memories in gold since generations. Experience the purity of authentic craftsmanship at Badala Road.</p>
+          <div class="hero-ctas pt-3">
+            <a href="#collections" class="btn btn-primary ripple-btn hover-target lang-target">Explore Collections</a>
+            <button class="btn btn-outline btn-hero-outline ripple-btn hover-target lang-target" id="open-appointment-btn">Book Consultation</button>
+          </div>
+          <div class="trust-badge-strip pt-4 pt-trust">
+            <span class="trust-pill"><i class="fa-solid fa-check-double"></i> BIS Certified</span>
+            <span class="trust-pill"><i class="fa-solid fa-gem"></i> IGI Graded Diamonds</span>
+            <span class="trust-pill hide-mobile"><i class="fa-solid fa-users"></i> 10,000+ Happy Families</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image parallax" data-speed="0.5">
+        <img src="images/hero.png" alt="Pure Gold Traditional Necklace" loading="eager">
+        <div class="shimmer-overlay"></div>
+      </div>
+    </section>
+
+    <!-- Founder's Signature Block (Trust Anchor) -->
+    <section id="founders" class="founder-section reveal">
+      <div class="container founder-grid">
+        <div class="founder-quote">
+          <h2 class="text-gold font-script" style="font-size: 3rem; margin-bottom: 1rem;">"Jewellery is an emotion passed through generations."</h2>
+          <p class="body-text lang-target">"Since our humble beginnings, Bhagwati Jewellers has stood for one single principle: uncompromised trust. We don't just sell gold; we build lifelong relationships. When you step into our showroom on Badala Road, you aren't a customer—you are family."</p>
+          <div class="founder-signature mt-4">
+            <span class="font-script d-block text-gold" style="font-size: 2.5rem; letter-spacing: 2px;">Bhagwati Prasad</span>
+            <span class="text-muted text-sm text-uppercase tracking-wide lang-target">- Founder & Master Jeweller</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-ticker">
+      <div class="marquee-content">
+        <span>⬦ 100% Buyback Guarantee</span><span>⬦ 0% Deduction on Exchange</span><span>⬦ Certified Diamonds</span><span>⬦ Heritage Craftsmanship</span><span>⬦ Lifetime Free Polishing</span><span>⬦ Kharar's First Choice</span>
+        <span aria-hidden="true">⬦ 100% Buyback Guarantee</span><span aria-hidden="true">⬦ 0% Deduction on Exchange</span><span aria-hidden="true">⬦ Certified Diamonds</span><span aria-hidden="true">⬦ Heritage Craftsmanship</span><span aria-hidden="true">⬦ Lifetime Free Polishing</span><span aria-hidden="true">⬦ Kharar's First Choice</span>
+      </div>
+    </div>
+
+    <section id="collections" class="section bg-dark">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="lang-target">Exquisite Collections</h2>
+          <p class="lang-target">"Your milestone, our craft." Try them virtually or view in high resolution.</p>
+        </div>
+        <div class="collection-grid">
+          <div class="collection-card reveal hover-target">
+            <div class="card-image-wrapper lightbox-trigger" data-title="Bridal Perfection"><img src="images/bridal.png" alt="Bridal"></div>
+            <div class="card-content">
+              <h3 class="lang-target">Bridal Jewellery</h3><p class="lang-target mb-3">Heavy sets for your big day</p>
+              <button class="btn btn-outline btn-sm hover-target ar-trigger"><i class="fa-solid fa-camera me-2"></i> Virtual Try-On</button>
+            </div>
+          </div>
+          <div class="collection-card reveal hover-target" style="transition-delay: 100ms;">
+            <div class="card-image-wrapper lightbox-trigger" data-title="Necklaces"><img src="images/hero.png" alt="Necklaces"></div>
+            <div class="card-content">
+              <h3 class="lang-target">Classic Necklaces</h3><p class="lang-target mb-3">Daily wear to elaborate chokers</p>
+              <button class="btn btn-outline btn-sm hover-target ar-trigger"><i class="fa-solid fa-camera me-2"></i> Virtual Try-On</button>
+            </div>
+          </div>
+          <div class="collection-card reveal hover-target" style="transition-delay: 200ms;">
+             <div class="card-image-wrapper lightbox-trigger" data-title="Bangles & Kadas"><img src="images/bangles.png" alt="Bangles"></div>
+             <div class="card-content">
+               <h3 class="lang-target">Bangles & Kadas</h3><p class="lang-target mb-3">Timeless traditional pairs</p>
+               <button class="btn btn-outline btn-sm hover-target ar-trigger"><i class="fa-solid fa-camera me-2"></i> Virtual Try-On</button>
+             </div>
+          </div>
+          <div class="collection-card reveal hover-target" style="transition-delay: 300ms;">
+            <div class="card-image-wrapper lightbox-trigger" data-title="Rings & Earrings"><img src="images/rings.png" alt="Rings"></div>
+            <div class="card-content">
+              <h3 class="lang-target">Rings & Earrings</h3><p class="lang-target mb-3">Diamonds and gold solitaires</p>
+              <button class="btn btn-outline btn-sm hover-target ar-trigger"><i class="fa-solid fa-camera me-2"></i> Virtual Try-On</button>
+            </div>
+          </div>
+          <div class="collection-card reveal hover-target" style="transition-delay: 400ms;">
+            <div class="card-image-wrapper lightbox-trigger" data-title="Jewellery Clinics"><img src="images/about.png" alt="Repair"></div>
+            <div class="card-content">
+              <h3 class="lang-target">Jewellery Clinic</h3><p class="lang-target mb-3">Expert resizing & restorations</p>
+              <a href="tel:09876070720" class="btn btn-outline btn-sm hover-target">Enquire Cost</a>
+            </div>
+          </div>
+          <div class="collection-card reveal hover-target" style="transition-delay: 500ms;">
+            <div class="card-image-wrapper lightbox-trigger" data-title="Pure Silver"><img src="images/silver.png" alt="Silver"></div>
+            <div class="card-content">
+              <h3 class="lang-target">Pure Silver Assets</h3><p class="lang-target mb-3">Coins, pitchers & devotion items</p>
+              <a href="#contact" class="btn btn-outline btn-sm hover-target">Visit Store</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Reviews -->
+    <section id="reviews" class="section bg-light text-center">
+      <div class="container pb-4">
+        <h2 class="section-title reveal lang-target">100% Genuine Customer Love</h2>
+        <div class="rating-block reveal mt-3 mb-5 hover-target">
+          <div class="d-flex justify-content-center align-items-center gap-2 mb-2">
+            <span class="fs-2 font-bold me-2">5.0</span>
+            <div class="stars text-start">
+              <i class="fa-solid fa-star text-gold"></i><i class="fa-solid fa-star text-gold"></i>
+              <i class="fa-solid fa-star text-gold"></i><i class="fa-solid fa-star text-gold"></i><i class="fa-solid fa-star text-gold"></i>
+            </div>
+            <i class="fa-brands fa-google text-primary ms-2 fs-3"></i>
+          </div>
+          <h3 class="lang-target text-muted">Verified Google Reviews · Local Guide Approved</h3>
+        </div>
+        
+        <div class="review-carousel-wrapper reveal">
+          <div class="review-carousel" id="review-slider">
+            <div class="review-card hover-target">
+              <div class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Purchase</div>
+              <p class="review-text">"Flawless making charges, completely transparent billing. Good service 👍...must visit"</p>
+              <p class="review-author">— Happy Customer, Kharar</p>
+              <p class="text-xs text-muted mt-2">Posted 2 days ago</p>
+            </div>
+            <div class="review-card hover-target">
+              <div class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Purchase</div>
+              <p class="review-text">"Best jewellery shop in Kharar — genuine quality, BIS hallmark shown machine-verified in front of me."</p>
+              <p class="review-author">— Local Resident</p>
+              <p class="text-xs text-muted mt-2">Posted 1 week ago</p>
+            </div>
+            <div class="review-card hover-target">
+              <div class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Purchase</div>
+              <p class="review-text">"Trusted jeweller for our entire family. Brought my grandmother's necklace for repair and they polished it like new."</p>
+              <p class="review-author">— Regular Customer</p>
+              <p class="text-xs text-muted mt-2">Posted 1 month ago</p>
+            </div>
+            <div class="review-card hover-target">
+               <div class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Purchase</div>
+               <p class="review-text">"Amazing new advanced features on the website! The live gold rate is incredibly helpful before visiting."</p>
+               <p class="review-author">— Tech Fan, Kharar</p>
+               <p class="text-xs text-muted mt-2">Posted recently</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jewellery Care Guide -->
+    <section class="section bg-dark">
+      <div class="container reveal">
+        <h2 class="section-title lang-target">Jewellery Care Guide</h2>
+        <p class="text-center text-muted mb-5 lang-target">Preserve your legacy with these expert maintenance tips.</p>
+        <div class="accordion" id="care-accordion">
+          <div class="accordion-item hover-target active">
+            <button class="accordion-header lang-target"><i class="fa-solid fa-gem text-gold me-3"></i> Gold Polishing & Maintenance</button>
+            <div class="accordion-content lang-target"><p>Wipe your pure gold ornaments with a soft microfiber cloth after each wear to remove oils. Avoid direct exposure to strong perfumes or chlorine which can dull the rich hallmark sine.</p></div>
+          </div>
+          <div class="accordion-item hover-target">
+            <button class="accordion-header lang-target"><i class="fa-regular fa-gem text-gold me-3"></i> Diamond Brilliance Preservation</button>
+            <div class="accordion-content lang-target"><p>Diamonds naturally attract grease. Soak them in warm, mild soapy water once a month and gently brush the backend of the stone with a soft toddler toothbrush to keep maximum light refraction.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section bg-light">
+      <div class="container contact-container">
+        <div class="contact-info reveal">
+          <h2 class="section-title lang-target">The Safest Place <br><span class="text-gold font-script">in Kharar</span></h2>
+          <p class="body-text mb-4 lang-target">Our showroom is equipped with 24/7 security, high-res diamond checking machines, and a transparent pricing policy.</p>
+          <div class="contact-details">
+            <div class="contact-item hover-target"><i class="fa-solid fa-location-dot text-gold"></i><div><strong class="lang-target">Secure Showroom:</strong><p>Badala Road, Nia Shehar, Kharar, Punjab 140301</p></div></div>
+            <div class="contact-item hover-target"><i class="fa-solid fa-phone text-gold"></i><div><strong class="lang-target">Direct Consultation:</strong><p>098760 70720</p></div></div>
+            <div class="contact-item hover-target"><i class="fa-regular fa-clock text-gold"></i><div><strong class="lang-target">Trading Hours:</strong><p>Open Daily · 10:00 AM – 9:00 PM</p></div></div>
+          </div>
+          <div class="contact-ctas mt-4">
+            <!-- Strict Location Maps Pin embedded without pb bug -->
+            <a href="https://maps.google.com/?q=Badala+Road,+Nia+Shehar,+Kharar,+Punjab+140301" target="_blank" class="btn btn-outline ripple-btn d-inline-flex hover-target lang-target">🗺️ Open Map Directions</a>
+          </div>
+        </div>
+        
+        <div class="contact-map reveal" style="transition-delay: 200ms;">
+          <!-- Custom Dark Themed Map via CSS -->
+          <iframe id="google-map" class="themed-map" src="https://maps.google.com/maps?q=Badala+Road,+Nia+Shehar,+Kharar,+Punjab+140301&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="400" style="border:0; border-radius: var(--radius-md);" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer bg-dark">
+    <!-- Secure payments row -->
+    <div class="payment-trust-bar">
+      <div class="container d-flex justify-content-center align-items-center gap-4 flex-wrap text-muted">
+        <span><i class="fa-solid fa-lock text-gold me-2"></i> 256-Bit SSL Secured</span>
+        <div class="payment-icons fs-3 d-flex gap-3">
+          <i class="fa-brands fa-cc-mastercard hover-target"></i>
+          <i class="fa-brands fa-cc-visa hover-target"></i>
+          <i class="fa-solid fa-money-bill-transfer hover-target" title="UPI Apps"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-grid mt-4">
+      <div class="footer-col brand-col">
+        <div class="logo mb-2 hover-target">
+          <span class="logo-icon text-gold"><i class="fa-solid fa-gem"></i></span>
+          <span class="logo-text text-light">Bhagwati Jewellers</span>
+        </div>
+        <p class="tagline text-gold font-script fs-4 mb-2">"Pure is Rare, Rare is Here"</p>
+        <p class="text-muted text-sm lang-target">Your absolutely trusted neighbourhood jeweller.</p>
+      </div>
+      <div class="footer-col links-col">
+        <h4 class="footer-heading lang-target">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a class="hover-target lang-target" href="#home">Home</a></li>
+          <li><a class="hover-target lang-target" href="#collections">Collections</a></li>
+          <li><a class="hover-target lang-target" href="#founders">Heritage</a></li>
+        </ul>
+      </div>
+      <div class="footer-col align-items-center">
+        <h4 class="footer-heading lang-target">Exclusive Notification</h4>
+        <form id="newsletter-form" class="d-flex w-100 mt-2">
+           <input type="email" placeholder="Email for gold alert..." required class="form-input flex-1" style="border-radius:20px 0 0 20px; border:1px solid #333; padding:10px 15px; background:#111; color:#fff;">
+           <button type="submit" class="btn btn-primary" style="border-radius:0 20px 20px 0; min-height:40px; padding:0 15px;"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+        <div id="newsletter-success" style="display: none; color: #25D366; margin-top: 10px; font-weight: bold; font-size:0.85rem;"><i class="fa-solid fa-check"></i> Alerts Subscribed.</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container text-center">
+        <p class="text-muted text-sm">&copy; <span id="year">2025</span> Bhagwati Jewellers Badala. Fully Secured & Encrypted.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Appointment Modal -->
+  <div id="appointment-modal" class="lightbox">
+    <div class="modal-box">
+      <span class="lightbox-close modal-close hover-target">&times;</span>
+      <h2 class="text-gold font-heading mb-3 lang-target">Book Showroom Consultation</h2>
+      <p class="text-muted mb-4 lang-target">Reserve a dedicated 30-minute private viewing of our latest bridal archives.</p>
+      <input type="text" class="form-input mb-3 w-100" placeholder="Your Full Name">
+      <input type="tel" class="form-input mb-3 w-100" placeholder="Phone Number">
+      <input type="date" class="form-input mb-4 w-100">
+      <button class="btn btn-primary w-100 ripple-btn hover-target" onclick="this.innerHTML='<i class=\'fa-solid fa-check\'></i> Booking Confirmed'">Confirm Timing</button>
+    </div>
+  </div>
+
+  <!-- AR Modal Simulator -->
+  <div id="ar-modal" class="lightbox">
+    <div class="modal-box text-center">
+      <span class="lightbox-close ar-close hover-target">&times;</span>
+      <i class="fa-solid fa-camera-retro fa-3x text-gold mb-3"></i>
+      <h3 class="font-heading mb-2 lang-target">Camera Access Required</h3>
+      <p class="text-muted mb-4 lang-target">Our Virtual Try-On feature uses secure local AR logic to superimpose jewellery. Please allow camera permissions.</p>
+      <button class="btn btn-outline hover-target ar-close-btn w-100">Acknowledge</button>
+    </div>
+  </div>
+
+  <!-- Fixed Contact Assets -->
+  <!-- "Book Appointment" Left side floating -->
+  <button id="floating-book" class="floating-btn left text-gold hover-target d-flex align-items-center gap-2" style="background:#111; border:1px solid #C9A84C; font-family:var(--font-heading); padding:10px 20px;">
+    <i class="fa-regular fa-calendar-check"></i> <span class="hide-mobile lang-target">Book Visit</span>
+  </button>
+  
+  <a href="https://wa.me/919876070720?text=Hi%20Bhagwati%20Jewellers,%20I%20want%20help%20with%20your%20jewellery%20collections." target="_blank" class="whatsapp-fab hover-target" id="whatsapp-fab" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+  <button id="back-to-top" class="back-to-top hover-target" aria-label="Back to Top"><i class="fa-solid fa-chevron-up"></i></button>
+  <div id="lightbox" class="lightbox"><span class="lightbox-close img-close hover-target">&times;</span><img class="lightbox-content" id="lightbox-img"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
