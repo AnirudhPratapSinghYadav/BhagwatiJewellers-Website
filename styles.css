@@ -174,3 +174,34 @@ body.dark-mode .themed-map { filter: grayscale(1) invert(0.9) hue-rotate(180deg)
   .review-card { min-width: 280px; } .hide-mobile { display:none;}
   .floating-btn span.hide-mobile { display:none; } .floating-btn { width: 60px; height: 60px; justify-content:center; padding:0!important;}
 }
+
+/* Multi-Metal Rates Display */
+.rates-display {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+.rate-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    background: rgba(0, 0, 0, 0.15);
+    padding: 3px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+.rate-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.rate-dot.gold { background-color: #FFDF00; box-shadow: 0 0 5px #FFDF00;}
+.rate-dot.gold22 { background-color: #fca311; box-shadow: 0 0 5px #fca311;}
+.rate-dot.silver { background-color: #E0E0E0; box-shadow: 0 0 5px #E0E0E0;}
+
+@media (max-width: 900px) {
+    .rates-display { gap: 0.8rem; }
+    .rate-item { font-size: 0.8rem; padding: 2px 8px; }
+}
